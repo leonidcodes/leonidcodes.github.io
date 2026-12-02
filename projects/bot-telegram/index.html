@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot Telegram do zapisów</title>
+<meta name="description" content="Bot Telegram do rezerwacji wizyt w salonie: usługi, wolne terminy, powiadomienia dla właściciela. Projekt z portfolio.">
+<style>
+  :root { --bg:#f7f7f5; --surface:#fff; --text:#1d1f23; --muted:#5d636e; --line:#e3e4e0; --accent:#2a5bd7; --code:#f0f1f3;
+          --chat:#dfe8f1; --in:#fff; --out:#e3f8d5; --btn:#f4f7fb; --btn-text:#2b6cb0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14161a; --surface:#1c1f25; --text:#e9eaec; --muted:#a0a6b0; --line:#2c3038; --accent:#7aa2ff; --code:#23262d;
+          --chat:#0e1621; --in:#182533; --out:#2b5278; --btn:#1f2f3f; --btn-text:#8cc2ff; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 16px 56px; }
+  h1 { font-size:clamp(28px,5vw,40px); line-height:1.15; margin:12px 0; }
+  h2 { font-size:22px; margin:40px 0 12px; }
+  .lead { color:var(--muted); font-size:18px; margin:0; }
+  .stack span { display:inline-block; font-size:12px; border:1px solid var(--line); border-radius:6px; padding:2px 8px; color:var(--muted); margin:0 4px 4px 0; }
+  .layout { display:grid; gap:24px; grid-template-columns: 360px 1fr; align-items:start; }
+  @media (max-width:760px) { .layout { grid-template-columns:1fr; } }
+  .phone { background:var(--chat); border-radius:22px; padding:16px 12px; display:flex; flex-direction:column; gap:8px; border:1px solid var(--line); }
+  .msg { max-width:88%; padding:8px 12px; border-radius:14px; font-size:14.5px; line-height:1.45; white-space:pre-line; }
+  .msg.in { background:var(--in); align-self:flex-start; border-bottom-left-radius:4px; }
+  .msg.out { background:var(--out); align-self:flex-end; border-bottom-right-radius:4px; }
+  .btns { display:grid; gap:4px; align-self:flex-start; width:88%; }
+  .btns.g3 { grid-template-columns:repeat(3,1fr); } .btns.g4 { grid-template-columns:repeat(4,1fr); }
+  .btns span { background:var(--btn); color:var(--btn-text); border-radius:8px; text-align:center; font-size:13px; padding:6px 4px; }
+  .btns span.sel { outline:2px solid var(--btn-text); }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  ul { padding-left:20px; margin:0; } li { margin-bottom:6px; }
+  pre { font-family:ui-monospace,Consolas,monospace; font-size:13.5px; background:var(--code); border-radius:10px; padding:12px 14px; overflow-x:auto; margin:0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../../">← Portfolio</a>
+  <h1>Bot Telegram do zapisów na wizyty</h1>
+  <p class="lead">Salon fryzjerski przestaje odbierać telefony w trakcie strzyżenia. Klienci sami wybierają usługę i wolny termin, a właściciel dostaje powiadomienie na telefon.</p>
+  <p class="stack" style="margin-top:14px"><span>Python 3.10+</span><span>python-telegram-bot 21</span><span>SQLite</span></p>
+
+  <h2>Jak to wygląda</h2>
+  <div class="layout">
+    <div class="phone" aria-label="Przykładowa rozmowa z botem">
+      <div class="msg out">/start</div>
+      <div class="msg in">Dzień dobry! Tu Salon Nożyczki ✂️
+Wybierz usługę, a pokażę wolne terminy.</div>
+      <div class="btns">
+        <span class="sel">Strzyżenie damskie · 60 min · 90 zł</span>
+        <span>Strzyżenie męskie · 30 min · 50 zł</span>
+        <span>Koloryzacja · 120 min · 220 zł</span>
+      </div>
+      <div class="msg in">Strzyżenie damskie. Wybierz dzień:</div>
+      <div class="btns g3"><span class="sel">czw 03.12</span><span>pt 04.12</span><span>sob 05.12</span></div>
+      <div class="msg in">Wybierz godzinę:</div>
+      <div class="btns g4"><span>09:00</span><span>12:00</span><span class="sel">12:30</span><span>13:00</span></div>
+      <div class="msg in">Gotowe! Do zobaczenia: czw 03.12 o 12:30.
+Odwołać wizytę możesz przez /moje.</div>
+    </div>
+    <div>
+      <div class="card">
+        <ul>
+          <li>pokazuje <b>tylko wolne</b> terminy — uwzględnia długość usługi i godziny otwarcia</li>
+          <li>chroni przed podwójną rezerwacją, gdy dwie osoby klikną ten sam termin</li>
+          <li>/moje — klient widzi swoje wizyty i może je odwołać jednym kliknięciem</li>
+          <li>właściciel dostaje powiadomienie o każdej nowej i odwołanej wizycie</li>
+          <li>/grafik — właściciel widzi plan na dziś i jutro</li>
+          <li>usługi, ceny, godziny i dni wolne ustawia się w kilku linijkach na górze pliku</li>
+        </ul>
+      </div>
+      <h2 style="margin-top:24px">Uruchomienie</h2>
+<pre>pip install "python-telegram-bot==21.6"
+set BOT_TOKEN=token-od-BotFather
+set ADMIN_ID=twoje-id-czatu
+python bot.py</pre>
+      <p style="color:var(--muted);font-size:14px">Kod: <a href="bot.py">bot.py</a>. W wersji produkcyjnej bot działa na małym serwerze VPS jako usługa systemowa i uruchamia się sam po restarcie.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

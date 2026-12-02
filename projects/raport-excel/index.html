@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raport sprzedaży z CSV</title>
+<meta name="description" content="Skrypt Python łączący miesięczne pliki CSV w raport Excel. Projekt z portfolio.">
+<style>
+  :root { --bg:#f7f7f5; --surface:#fff; --text:#1d1f23; --muted:#5d636e; --line:#e3e4e0; --accent:#2a5bd7; --code:#f0f1f3; --bad:#b3261e; --good:#1f8a4c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14161a; --surface:#1c1f25; --text:#e9eaec; --muted:#a0a6b0; --line:#2c3038; --accent:#7aa2ff; --code:#23262d; --bad:#f2847b; --good:#5bc98a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 16px 56px; }
+  h1 { font-size:clamp(28px,5vw,40px); line-height:1.15; margin:12px 0; }
+  h2 { font-size:22px; margin:40px 0 12px; }
+  .lead { color:var(--muted); font-size:18px; margin:0; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px; overflow-x:auto; }
+  .two { display:grid; gap:16px; grid-template-columns:1fr 1fr; }
+  @media (max-width:700px) { .two { grid-template-columns:1fr; } }
+  .label { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .label.bad { color:var(--bad); } .label.good { color:var(--good); }
+  pre, code { font-family:ui-monospace,Consolas,monospace; font-size:13.5px; }
+  pre { background:var(--code); border-radius:10px; padding:12px 14px; margin:0; overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th { background:#2a5bd7; color:#fff; padding:7px 10px; text-align:left; white-space:nowrap; }
+  td { padding:6px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.sum td { font-weight:700; border-top:2px solid var(--text); }
+  ul { padding-left:20px; } li { margin-bottom:6px; }
+  .stack span { display:inline-block; font-size:12px; border:1px solid var(--line); border-radius:6px; padding:2px 8px; color:var(--muted); margin:0 4px 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../../">← Portfolio</a>
+  <h1>Raport sprzedaży z miesięcznych plików CSV</h1>
+  <p class="lead">Klient co miesiąc dostaje z kasy osobny plik CSV i ręcznie składa z nich zestawienie w Excelu. Skrypt robi to w kilka sekund — i od razu wyłapuje błędy w danych.</p>
+  <p class="stack" style="margin-top:14px"><span>Python 3</span><span>openpyxl</span><span>CSV</span><span>Excel</span></p>
+
+  <h2>Problem → rozwiązanie</h2>
+  <div class="two">
+    <div class="card">
+      <div class="label bad">Dane wejściowe (fragment)</div>
+<pre>Data;Sklep;Produkt;Ilość;Cena
+2026-01-19;Psie Pole;BAGIETKA;38;6,00
+21.01.2026;Centrum;Chleb żytni;2;14,00
+2026-02-25;Centrum;  tort ;3;160,00
+2026-01-10;Centrum;Bagietka;;6,00
+31.02.2026;Krzyki;Rogal;4;3,50</pre>
+      <p style="color:var(--muted);font-size:14px;margin:10px 0 0">Różne formaty dat, przecinek dziesiętny, wielkie litery i spacje w nazwach, puste pola, duplikaty, nieistniejące daty.</p>
+    </div>
+    <div class="card">
+      <div class="label good">Co robi skrypt</div>
+      <ul style="margin:0">
+        <li>czyta wszystkie pliki z folderu i sam rozpoznaje separator</li>
+        <li>ujednolica daty, liczby i nazwy produktów</li>
+        <li>usuwa duplikaty</li>
+        <li>błędne wiersze <b>nie znikają</b> — trafiają do arkusza „Odrzucone” z podaną przyczyną</li>
+        <li>tworzy raport z formułami, formatowaniem walut i wykresem</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Wynik: arkusz „Podsumowanie”</h2>
+  <div class="card">
+    <table>
+      <tr><th>Produkt</th><th>Styczeń 2026</th><th>Luty 2026</th><th>Marzec 2026</th><th>Razem</th></tr>
+      <tr><td>Bagietka</td><td class="n">2 688,00 zł</td><td class="n">2 118,00 zł</td><td class="n">3 552,00 zł</td><td class="n">8 358,00 zł</td></tr>
+      <tr><td>Chleb żytni</td><td class="n">6 286,00 zł</td><td class="n">6 300,00 zł</td><td class="n">6 748,00 zł</td><td class="n">19 334,00 zł</td></tr>
+      <tr><td>Drożdżówka</td><td class="n">2 140,00 zł</td><td class="n">2 680,00 zł</td><td class="n">3 385,00 zł</td><td class="n">8 205,00 zł</td></tr>
+      <tr><td>Rogal</td><td class="n">1 771,00 zł</td><td class="n">1 701,00 zł</td><td class="n">1 270,50 zł</td><td class="n">4 742,50 zł</td></tr>
+      <tr><td>Tort</td><td class="n">9 120,00 zł</td><td class="n">10 080,00 zł</td><td class="n">7 040,00 zł</td><td class="n">26 240,00 zł</td></tr>
+      <tr class="sum"><td>Razem</td><td class="n">22 005,00 zł</td><td class="n">22 879,00 zł</td><td class="n">21 995,50 zł</td><td class="n">66 879,50 zł</td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:14px;margin:12px 0 0">Plik zawiera też arkusze: <b>Sklepy</b> (sprzedaż wg punktu), <b>Dane</b> (oczyszczone wiersze z filtrem) i <b>Odrzucone</b> (26 wierszy do sprawdzenia).</p>
+  </div>
+
+  <h2>Jak uruchomić</h2>
+<pre>pip install openpyxl
+python raport.py                       # czyta ./dane, zapisuje raport_sprzedazy.xlsx
+python raport.py C:\eksport wynik.xlsx  # własny folder i nazwa pliku</pre>
+
+  <h2>Pliki</h2>
+  <ul>
+    <li><a href="raport.py">raport.py</a> — skrypt główny</li>
+    <li><a href="generuj_dane.py">generuj_dane.py</a> — generator przykładowych danych testowych</li>
+    <li><a href="raport_sprzedazy.xlsx">raport_sprzedazy.xlsx</a> — gotowy raport do pobrania</li>
+  </ul>
+</div>
+</body>
+</html>

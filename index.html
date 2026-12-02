@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leonid — Portfolio</title>
+<meta name="description" content="Strony internetowe, boty Telegram, automatyzacja Excel oraz tłumaczenia UA / PL / EN / RU.">
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1f23; --muted: #5d636e;
+    --line: #e3e4e0; --accent: #2a5bd7; --accent-soft: #e8eefc; --ok: #1f8a4c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14161a; --surface: #1c1f25; --text: #e9eaec; --muted: #a0a6b0;
+            --line: #2c3038; --accent: #7aa2ff; --accent-soft: #1f2a44; --ok: #5bc98a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 72px 0 48px; }
+  .tag { display: inline-block; background: var(--accent-soft); color: var(--accent);
+         padding: 4px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+  h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: 16px 0 12px; letter-spacing: -0.02em; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 0 28px; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+         padding: 12px 22px; border-radius: 10px; font-weight: 600; margin: 0 8px 8px 0; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 20px; letter-spacing: -0.01em; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .proj { display: flex; flex-direction: column; }
+  .proj .stack { margin: 12px 0 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .proj .stack span { font-size: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--muted); }
+  .proj a.more { margin-top: auto; font-weight: 600; text-decoration: none; }
+  .tr { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 640px) { .tr { grid-template-columns: 1fr; } }
+  .tr .lang { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: .06em; }
+  .tr p { margin: 6px 0 0; }
+  ol.steps { padding-left: 20px; margin: 0; }
+  ol.steps li { margin-bottom: 10px; }
+  ol.steps b { color: var(--text); }
+  .langs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .langs span { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 14px; }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="tag">Dostępny do nowych zleceń</span>
+    <h1>Leonid<br>programowanie, automatyzacja, tłumaczenia</h1>
+    <p class="lead">Tworzę proste strony internetowe, boty Telegram i skrypty, które oszczędzają godziny ręcznej pracy w Excelu. Tłumaczę teksty między językami ukraińskim, polskim, angielskim i rosyjskim.</p>
+    <a class="btn" href="#projekty">Zobacz projekty</a>
+    <a class="btn ghost" href="#kontakt">Kontakt</a>
+  </header>
+
+  <section id="uslugi">
+    <h2>Usługi</h2>
+    <div class="grid">
+      <div class="card"><h3>Strony internetowe</h3><p>Wizytówki i landing page dla małych firm: responsywne, szybkie, gotowe do publikacji.</p></div>
+      <div class="card"><h3>Boty Telegram</h3><p>Zapisy klientów, powiadomienia, odpowiedzi na częste pytania, proste formularze.</p></div>
+      <div class="card"><h3>Automatyzacja Excel / CSV</h3><p>Łączenie plików, czyszczenie danych, raporty i zestawienia generowane jednym kliknięciem.</p></div>
+      <div class="card"><h3>Tłumaczenia</h3><p>Strony, opisy produktów, instrukcje. UA ↔ PL ↔ EN ↔ RU.</p></div>
+    </div>
+  </section>
+
+  <section id="projekty">
+    <h2>Projekty</h2>
+    <div class="grid">
+      <div class="card proj">
+        <h3>Landing page piekarni</h3>
+        <p>Strona wizytówka dla lokalnej piekarni: oferta, godziny otwarcia, mapa dojazdu, formularz zamówienia tortu.</p>
+        <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>RWD</span></div>
+        <a class="more" href="projects/piekarnia/">Otwórz demo →</a>
+      </div>
+      <div class="card proj">
+        <h3>Raport sprzedaży z plików CSV</h3>
+        <p>Skrypt łączy miesięczne pliki sprzedaży, czyści dane i tworzy gotowy raport Excel z podsumowaniem i wykresem.</p>
+        <div class="stack"><span>Python</span><span>openpyxl</span><span>Excel</span></div>
+        <a class="more" href="projects/raport-excel/">Zobacz opis i kod →</a>
+      </div>
+      <div class="card proj">
+        <h3>Bot Telegram do zapisów</h3>
+        <p>Klient wybiera usługę, dzień i godzinę, a właściciel salonu dostaje powiadomienie o nowej rezerwacji.</p>
+        <div class="stack"><span>Python</span><span>python-telegram-bot</span><span>SQLite</span></div>
+        <a class="more" href="projects/bot-telegram/">Zobacz opis i kod →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tlumaczenia">
+    <h2>Przykład tłumaczenia</h2>
+    <div class="card">
+      <div class="tr">
+        <div>
+          <div class="lang">Oryginał · UA</div>
+          <p>Наша майстерня ремонтує велосипеди будь-якої складності. Записатися можна онлайн, а термінові ремонти виконуємо в день звернення.</p>
+        </div>
+        <div>
+          <div class="lang">Tłumaczenie · PL</div>
+          <p>Nasz warsztat naprawia rowery o każdym stopniu skomplikowania. Zapisać się można online, a pilne naprawy wykonujemy w dniu zgłoszenia.</p>
+        </div>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:14px;margin-top:12px">Nie wykonuję tłumaczeń przysięgłych.</p>
+  </section>
+
+  <section id="jak">
+    <h2>Jak pracuję</h2>
+    <ol class="steps">
+      <li><b>Krótka rozmowa.</b> Ustalam, czego dokładnie potrzebujesz, i zadaję pytania, zanim zacznę.</li>
+      <li><b>Wycena i termin.</b> Podaję konkretną cenę i datę oddania. Bez ukrytych kosztów.</li>
+      <li><b>Praca i podgląd.</b> Pokazuję postęp, żeby można było wprowadzić zmiany na bieżąco.</li>
+      <li><b>Oddanie i wsparcie.</b> Przekazuję pliki z instrukcją. Drobne poprawki po oddaniu są w cenie.</li>
+    </ol>
+  </section>
+
+  <section id="kontakt">
+    <h2>Kontakt</h2>
+    <p>Najszybciej odpowiadam przez Useme. Piszę po polsku, ukraińsku, angielsku i rosyjsku.</p>
+    <a class="btn" href="https://useme.com/pl/roles/contractor/leonid,733233/">Mój profil na Useme</a>
+    <div class="langs" style="margin-top:16px"><span>Polski</span><span>Українська</span><span>English</span><span>Русский</span></div>
+  </section>
+
+  <footer>© 2026 Leonid. Projekty w portfolio to realizacje demonstracyjne; nazwy firm są fikcyjne.</footer>
+</div>
+</body>
+</html>
